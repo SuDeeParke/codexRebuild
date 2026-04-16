@@ -2,7 +2,7 @@
 
 ## 1. 描述
 
-本项目用于将一组面向软件工程工作流的 skills 重建为可供 Codex 使用的本地 plugin，并保留原始素材、重建脚本和生成结果，便于后续迭代、校验和发布。
+本项目用于将其他 AI Agent 体系中的 `skills`、`hooks`、`references` 等素材转换为 Codex 可使用的结构，并保留原始素材、转换脚本和生成结果，便于后续迭代、校验和发布。
 
 生成后的 plugin 名称为 `engineering-workflow`，当前输出按两类划分：
 
@@ -21,9 +21,6 @@
 
 ```text
 .
-├── .agents/
-│   └── plugins/
-│       └── marketplace.json         # repo-local marketplace 配置
 ├── output/
 │   ├── plugin/
 │   │   └── engineering-workflow/    # 生成的 Codex plugin
@@ -72,25 +69,7 @@ pwsh -File .\scripts\test-rebuild-skills.ps1
 - 关键 companion files 是否已复制
 - 重建后的 `SKILL.md` 是否包含预期的 companion section
 
-### 3.3 使用生成的 Codex plugin
-
-当前生成的 plugin 位于：
-
-- [output/plugin/engineering-workflow](./output/plugin/engineering-workflow)
-
-plugin manifest 位于：
-
-- [output/plugin/engineering-workflow/.codex-plugin/plugin.json](./output/plugin/engineering-workflow/.codex-plugin/plugin.json)
-
-repo-local marketplace 模板位于：
-
-- [.agents/plugins/marketplace.json](./.agents/plugins/marketplace.json)
-
-当前 marketplace 已将 plugin 路径指向：
-
-- `../../output/plugin/engineering-workflow`
-
-### 3.4 校验 plugin hooks
+### 3.3 校验 plugin hooks
 
 plugin 使用 `node` 实现跨平台 hooks，可在 macOS / Linux / Windows 上复用。运行以下命令进行自检：
 
@@ -104,8 +83,9 @@ node output/plugin/engineering-workflow/scripts/test-plugin-hooks.mjs
 - `SessionStart` 与 `PostToolUse` 是否正确注册
 - 对应 hook 脚本是否存在且可执行
 
-### 3.5 重要说明
+### 3.4 重要说明
 
+- 本项目的重点是“转换”为 Codex 可用结构，而不是演示如何安装 plugin 或 skill。
 - `raw/skills` 中的 skill 名称和核心内容是源材料。
 - `output/plugin/engineering-workflow/skills` 是 plugin 打包后的 skills 副本。
 - plugin 层的 manifest、hooks、scripts 可以继续调整，但如果你要严格保持 skill 内容不变，应避免直接改动 `skills/*/SKILL.md`。
