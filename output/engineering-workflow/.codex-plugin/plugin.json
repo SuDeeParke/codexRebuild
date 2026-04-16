@@ -4,11 +4,11 @@
   "description": "Codex-ready rebuild of agent-skills with bundled companion files and cross-platform plugin hooks.",
   "author": {
     "name": "Local Workspace Build",
-    "email": "noreply@example.com",
+    "email": "suxiaopo137@foxmail.com",
     "url": "https://github.com/addyosmani/agent-skills"
   },
-  "homepage": "https://github.com/addyosmani/agent-skills",
-  "repository": "https://github.com/addyosmani/agent-skills",
+  "homepage": "https://github.com/SuDeeParke/Engineering-workflow",
+  "repository": "https://github.com/SuDeeParke/Engineering-workflow",
   "license": "MIT",
   "keywords": [
     "codex",
@@ -29,7 +29,7 @@
       "Read",
       "Write"
     ],
-    "websiteURL": "https://github.com/addyosmani/agent-skills",
+    "websiteURL": "https://github.com/SuDeeParke/Engineering-workflow",
     "privacyPolicyURL": "https://openai.com/policies/row-privacy-policy/",
     "termsOfServiceURL": "https://openai.com/policies/row-terms-of-use/",
     "defaultPrompt": [
