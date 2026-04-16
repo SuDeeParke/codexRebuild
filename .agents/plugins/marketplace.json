@@ -8,7 +8,7 @@
       "name": "engineering-workflow",
       "source": {
         "source": "local",
-        "path": "../../output/engineering-workflow"
+        "path": "../../output/plugin/engineering-workflow"
       },
       "policy": {
         "installation": "AVAILABLE",

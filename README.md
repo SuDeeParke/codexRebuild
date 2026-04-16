@@ -4,7 +4,10 @@
 
 本项目用于将一组面向软件工程工作流的 skills 重建为可供 Codex 使用的本地 plugin，并保留原始素材、重建脚本和生成结果，便于后续迭代、校验和发布。
 
-生成后的 plugin 名称为 `engineering-workflow`，当前输出位于 [output/engineering-workflow](./output/engineering-workflow)。
+生成后的 plugin 名称为 `engineering-workflow`，当前输出按两类划分：
+
+- [output/skills](./output/skills)：给 Codex 使用的 skills
+- [output/plugin/engineering-workflow](./output/plugin/engineering-workflow)：给 Codex 使用的 plugin
 
 ### 1.1 Skills 来源
 
@@ -22,14 +25,15 @@
 │   └── plugins/
 │       └── marketplace.json         # repo-local marketplace 配置
 ├── output/
-│   ├── engineering-workflow/        # 生成的 Codex plugin
-│   │   ├── .codex-plugin/
-│   │   │   └── plugin.json          # plugin manifest
-│   │   ├── hooks.json               # plugin hooks 配置
-│   │   ├── scripts/                 # 跨平台 hook 与自检脚本
-│   │   ├── skills/                  # 给 Codex 使用的 skills
-│   │   └── skill-manifest.json      # skill companion files 索引
-│   ├── skills/                      # 重建后的 skills 中间结果
+│   ├── plugin/
+│   │   └── engineering-workflow/    # 生成的 Codex plugin
+│   │       ├── .codex-plugin/
+│   │       │   └── plugin.json      # plugin manifest
+│   │       ├── hooks.json           # plugin hooks 配置
+│   │       ├── scripts/             # 跨平台 hook 与自检脚本
+│   │       ├── skills/              # plugin 内打包的 skills 副本
+│   │       └── skill-manifest.json  # skill companion files 索引
+│   ├── skills/                      # 给 Codex 使用的 skills
 │   └── skill-manifest.json          # 中间结果 manifest
 ├── raw/
 │   ├── _meta/                       # 重建/插件开发过程说明
@@ -72,11 +76,11 @@ pwsh -File .\scripts\test-rebuild-skills.ps1
 
 当前生成的 plugin 位于：
 
-- [output/engineering-workflow](./output/engineering-workflow)
+- [output/plugin/engineering-workflow](./output/plugin/engineering-workflow)
 
 plugin manifest 位于：
 
-- [output/engineering-workflow/.codex-plugin/plugin.json](./output/engineering-workflow/.codex-plugin/plugin.json)
+- [output/plugin/engineering-workflow/.codex-plugin/plugin.json](./output/plugin/engineering-workflow/.codex-plugin/plugin.json)
 
 repo-local marketplace 模板位于：
 
@@ -84,14 +88,14 @@ repo-local marketplace 模板位于：
 
 当前 marketplace 已将 plugin 路径指向：
 
-- `../../output/engineering-workflow`
+- `../../output/plugin/engineering-workflow`
 
 ### 3.4 校验 plugin hooks
 
 plugin 使用 `node` 实现跨平台 hooks，可在 macOS / Linux / Windows 上复用。运行以下命令进行自检：
 
 ```bash
-node output/engineering-workflow/scripts/test-plugin-hooks.mjs
+node output/plugin/engineering-workflow/scripts/test-plugin-hooks.mjs
 ```
 
 该脚本会校验：
@@ -103,5 +107,5 @@ node output/engineering-workflow/scripts/test-plugin-hooks.mjs
 ### 3.5 重要说明
 
 - `raw/skills` 中的 skill 名称和核心内容是源材料。
-- `output/engineering-workflow/skills` 是 plugin 打包后的 skills 副本。
+- `output/plugin/engineering-workflow/skills` 是 plugin 打包后的 skills 副本。
 - plugin 层的 manifest、hooks、scripts 可以继续调整，但如果你要严格保持 skill 内容不变，应避免直接改动 `skills/*/SKILL.md`。

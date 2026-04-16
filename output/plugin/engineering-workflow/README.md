@@ -1,6 +1,6 @@
 # Engineering Workflow Plugin
 
-This folder is a generated local Codex plugin. It packages the rebuilt skills from `output/skills` into a plugin layout that Codex can discover without modifying the current environment.
+This folder is a generated local Codex plugin. It packages the rebuilt skills from `output/skills` into a plugin layout under `output/plugin/engineering-workflow`.
 
 ## Contents
 
@@ -28,7 +28,7 @@ Plugin-level hooks use `node` so the same hook commands can run on macOS, Linux,
 Run the self-test from the plugin root or repository root with:
 
 ```bash
-node output/engineering-workflow/scripts/test-plugin-hooks.mjs
+node output/plugin/engineering-workflow/scripts/test-plugin-hooks.mjs
 ```
 
 ## Notes
