@@ -4,10 +4,10 @@
 
 本项目用于将其他 AI Agent 体系中的 `skills`、`hooks`、`references` 等素材转换为 Codex 可使用的结构，并保留原始素材、转换脚本和生成结果，便于后续迭代、校验和发布。
 
-生成后的 plugin 名称为 `engineering-workflow`，当前输出按两类划分：
+生成后的 plugin 名称为 `engineering-lifecycle`，当前输出按两类划分：
 
 - [output/skills](./output/skills)：给 Codex 使用的 skills
-- [output/plugin/engineering-workflow](./output/plugin/engineering-workflow)：给 Codex 使用的 plugin
+- [output/plugin/engineering-lifecycle](./output/plugin/engineering-lifecycle)：给 Codex 使用的 plugin
 
 ### 1.1 Skills 来源
 
@@ -23,7 +23,7 @@
 .
 ├── output/
 │   ├── plugin/
-│   │   └── engineering-workflow/    # 生成的 Codex plugin
+│   │   └── engineering-lifecycle/   # 生成的 Codex plugin
 │   │       ├── .codex-plugin/
 │   │       │   └── plugin.json      # plugin manifest
 │   │       ├── hooks.json           # plugin hooks 配置
@@ -42,7 +42,7 @@
 │   └── skills/                      # 原始 skills 素材
 └── scripts/
     ├── rebuild-skills.ps1           # skills 重建脚本
-    └── test-rebuild-skills.ps1      # 重建结果验证脚本
+    └── test-rebuild-skills.ps1      # 重建与插件结果验证脚本
 ```
 
 ## 3. 使用方法
@@ -55,7 +55,7 @@
 pwsh -File .\scripts\rebuild-skills.ps1
 ```
 
-该命令会基于 [raw](./raw) 目录中的素材重新生成 [output/skills](./output/skills)。
+该命令会基于 [raw](./raw) 目录中的素材重新生成 [output/skills](./output/skills) 和 [output/plugin/engineering-lifecycle](./output/plugin/engineering-lifecycle)。
 
 ### 3.2 验证重建结果
 
@@ -74,7 +74,7 @@ pwsh -File .\scripts\test-rebuild-skills.ps1
 plugin 使用 `node` 实现跨平台 hooks，可在 macOS / Linux / Windows 上复用。运行以下命令进行自检：
 
 ```bash
-node output/plugin/engineering-workflow/scripts/test-plugin-hooks.mjs
+node output/plugin/engineering-lifecycle/scripts/test-plugin-hooks.mjs
 ```
 
 该脚本会校验：
@@ -87,5 +87,5 @@ node output/plugin/engineering-workflow/scripts/test-plugin-hooks.mjs
 
 - 本项目的重点是“转换”为 Codex 可用结构，而不是演示如何安装 plugin 或 skill。
 - `raw/skills` 中的 skill 名称和核心内容是源材料。
-- `output/plugin/engineering-workflow/skills` 是 plugin 打包后的 skills 副本。
+- `output/plugin/engineering-lifecycle/skills` 是 plugin 打包后的 skills 副本。
 - plugin 层的 manifest、hooks、scripts 可以继续调整，但如果你要严格保持 skill 内容不变，应避免直接改动 `skills/*/SKILL.md`。

@@ -17,6 +17,15 @@
     "hooks": [],
     "references": []
   },
+  "browser-testing-with-playwright": {
+    "agents": [],
+    "commands": [],
+    "docs": [],
+    "hooks": [],
+    "references": [
+      "testing-patterns.md"
+    ]
+  },
   "ci-cd-and-automation": {
     "agents": [],
     "commands": [],

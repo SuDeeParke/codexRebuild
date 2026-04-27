@@ -3,6 +3,7 @@ $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $builder = Join-Path $PSScriptRoot "rebuild-skills.ps1"
 $tempOutput = Join-Path $repoRoot "output-test"
+$pluginName = "engineering-lifecycle"
 
 function Assert-True {
     param(
@@ -52,6 +53,26 @@ Assert-True (Test-Path (Join-Path $metaSkill "hooks/hooks.json")) "Missing hooks
 $skillFile = Join-Path $codeReviewSkill "SKILL.md"
 $skillContent = Get-Content -LiteralPath $skillFile -Raw
 Assert-True ($skillContent.Contains("## Codex Companion Files")) "Codex companion section was not added to SKILL.md."
+
+$pluginRoot = Join-Path $tempOutput "plugin/$pluginName"
+$pluginManifestPath = Join-Path $pluginRoot ".codex-plugin/plugin.json"
+$pluginManifest = Get-Content -LiteralPath $pluginManifestPath -Raw | ConvertFrom-Json
+Assert-True (Test-Path $pluginManifestPath) "Plugin manifest was not created."
+Assert-True ($pluginManifest.name -eq $pluginName) "Plugin name mismatch."
+Assert-True ($pluginManifest.skills -eq "./skills/") "Plugin skills path mismatch."
+Assert-True ($pluginManifest.hooks -eq "./hooks.json") "Plugin hooks path mismatch."
+Assert-True (Test-Path (Join-Path $pluginRoot "skills/code-review-and-quality/agents/code-reviewer.md")) "Plugin skill bundle is missing agent companion files."
+Assert-True (Test-Path (Join-Path $pluginRoot "skills/code-simplification/hooks/simplify-ignore.sh")) "Plugin skill bundle is missing hook companion files."
+Assert-True (Test-Path (Join-Path $pluginRoot "skill-manifest.json")) "Plugin skill manifest is missing."
+Assert-True (Test-Path (Join-Path $pluginRoot "scripts/test-plugin-hooks.mjs")) "Plugin hook self-test script is missing."
+
+Push-Location $repoRoot
+try {
+    node (Join-Path $pluginRoot "scripts/test-plugin-hooks.mjs") | Out-Null
+}
+finally {
+    Pop-Location
+}
 
 Remove-Item -LiteralPath $tempOutput -Recurse -Force
 Write-Host "rebuild-skills test passed"

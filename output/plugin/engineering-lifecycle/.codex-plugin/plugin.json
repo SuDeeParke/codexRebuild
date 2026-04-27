@@ -1,7 +1,7 @@
 {
-  "name": "engineering-workflow",
+  "name": "engineering-lifecycle",
   "version": "0.1.0",
-  "description": "Codex-ready rebuild of agent-skills with bundled companion files and cross-platform plugin hooks.",
+  "description": "Codex-ready engineering lifecycle plugin rebuilt from raw agent workflow materials.",
   "author": {
     "name": "sudongpeng",
     "email": "suxiaopo137@foxmail.com",
@@ -10,22 +10,32 @@
   "homepage": "https://github.com/SuDeeParke/Engineering-workflow",
   "repository": "https://github.com/SuDeeParke/Engineering-workflow",
   "license": "MIT",
-  "keywords": ["codex", "skills", "workflow", "agent"],
+  "keywords": [
+    "codex",
+    "plugin",
+    "skills",
+    "engineering",
+    "lifecycle"
+  ],
   "skills": "./skills/",
   "hooks": "./hooks.json",
   "interface": {
-    "displayName": "Engineering Workflow",
-    "shortDescription": "Engineering workflow skills rebuilt for Codex.",
-    "longDescription": "A local Codex plugin that packages rebuilt engineering workflow skills, their companion files, and a session-start hook that loads the skill discovery workflow.",
+    "displayName": "Engineering Lifecycle",
+    "shortDescription": "Engineering lifecycle skills packaged for Codex.",
+    "longDescription": "A local Codex plugin that bundles rebuilt engineering lifecycle skills with companion agents, commands, docs, hooks, and references from raw materials.",
     "developerName": "Local Workspace Build",
     "category": "Productivity",
-    "capabilities": ["Interactive", "Read", "Write"],
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
     "websiteURL": "https://github.com/SuDeeParke/Engineering-workflow",
     "privacyPolicyURL": "https://openai.com/policies/row-privacy-policy/",
     "termsOfServiceURL": "https://openai.com/policies/row-terms-of-use/",
     "defaultPrompt": [
-      "Start with the right engineering skill for this task",
-      "Use spec, plan, build, verify, and review skills in sequence",
+      "Start with the right engineering lifecycle skill for this task",
+      "Use define, plan, build, verify, review, and ship in sequence",
       "Load the matching skill before implementing changes"
     ],
     "brandColor": "#2563EB",

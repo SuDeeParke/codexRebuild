@@ -11,7 +11,7 @@ if (!fs.existsSync(metaSkill)) {
     JSON.stringify({
       priority: "INFO",
       message:
-        "engineering-workflow: using-agent-skills not found. Skills are still available under ./skills/.",
+        "engineering-lifecycle: using-agent-skills not found. Skills are still available under ./skills/.",
     }),
   );
   process.exit(0);
@@ -19,7 +19,7 @@ if (!fs.existsSync(metaSkill)) {
 
 const content = fs.readFileSync(metaSkill, "utf8");
 const message =
-  "engineering-workflow loaded. Start with the skill discovery flow before implementing.\n\n" +
+  "engineering-lifecycle loaded. Start with the skill discovery flow before implementing.\n\n" +
   content;
 
 process.stdout.write(
